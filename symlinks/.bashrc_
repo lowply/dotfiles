@@ -59,14 +59,7 @@ peco_cd_repo () {
         DIR="$(find /workspaces -maxdepth 1 -mindepth 1 -type d -not -path '*/.*' | peco)"
     else
         has "ghq" || { error "ghq is not installed"; return; }
-        DIR="$(ghq list | peco)"
-        if [ -n "${DIR}" ]; then
-            if [ -d "/Volumes/Workspace" ]; then
-                DIR="/Volumes/Workspace/ghq/${DIR}"
-            else
-                DIR="${HOME}/ghq/${DIR}"
-            fi
-        fi
+        DIR="$(ghq list --full-path | peco)"
     fi
     [ -n "${DIR}" ] && cd "${DIR}" || return
 }

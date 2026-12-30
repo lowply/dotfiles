@@ -62,6 +62,13 @@ symlinks(){
             esac
         fi
 
+        # Don't symlink these files on macOS
+        if is_darwin; then
+            case "$(basename "${FILE}")" in
+                config.linux) continue ;;
+            esac
+        fi
+
         for PATTERN in "${DIR_SYMLINKS[@]}"; do
             if [[ "${FILE}" =~ ${PATTERN} ]]; then
                 SRC_DIR="${SRC}/${PATTERN}"

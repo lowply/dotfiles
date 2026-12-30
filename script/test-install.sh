@@ -72,13 +72,21 @@ KARABINER=".config/karabiner/assets/complex_modifications/lowply.js"
 mkdir -p "${WORKDIR}/symlinks/$(dirname "${KARABINER}")"
 cp "${ROOT}/symlinks/${KARABINER}" "${WORKDIR}/symlinks/${KARABINER}"
 
+mkdir -p "${WORKDIR}/symlinks/.config/git"
+printf 'darwin\n' > "${WORKDIR}/symlinks/.config/git/config.darwin"
+printf 'linux\n' > "${WORKDIR}/symlinks/.config/git/config.linux"
+
 HOME="${TMP}/linux-home" OSTYPE=linux-gnu run_links > "${TMP}/linux.log"
 [ ! -e "${TMP}/linux-home/.config/karabiner" ]
+[ ! -e "${TMP}/linux-home/.config/git/config.darwin" ]
+assert_link "${TMP}/linux-home/.config/git/config.linux" "${WORKDIR}/symlinks/.config/git/config.linux"
 
 mkdir -p "${TMP}/darwin-home/$(dirname "${KARABINER}")"
 printf 'original rules\n' > "${TMP}/darwin-home/${KARABINER}"
 HOME="${TMP}/darwin-home" OSTYPE=darwin run_links > "${TMP}/darwin.log"
 assert_link "${TMP}/darwin-home/${KARABINER}" "${WORKDIR}/symlinks/${KARABINER}"
+assert_link "${TMP}/darwin-home/.config/git/config.darwin" "${WORKDIR}/symlinks/.config/git/config.darwin"
+[ ! -e "${TMP}/darwin-home/.config/git/config.linux" ]
 BACKUP="$(find "${TMP}/darwin-home" -name lowply.js -type f)"
 [ "$(cat "${BACKUP}")" = 'original rules' ]
 
