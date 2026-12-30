@@ -139,6 +139,9 @@ if is_darwin; then
     # for dnsmasq, dsvpn etc
     addpath "${BREW_PREFIX}/sbin"
 
+    # rex
+    addpath "${HOME}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+
     has gsed && alias sed='gsed'
     has gawk && alias awk='gawk'
     has ggrep && alias grep='ggrep'
