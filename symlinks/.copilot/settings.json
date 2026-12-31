@@ -6,40 +6,40 @@
   ],
   "defaultPermissionMode": "assisted",
   "enabledPlugins": {
-    "superpowers@superpowers-marketplace": true
+    "superpowers@superpowers-marketplace": false,
+    "slack-mcp@github-slack-mcp": false,
+    "workiq@work-iq": false,
+    "apple-notes@apple-notes-mcp": false,
+    "elements-of-style@superpowers-marketplace": false,
+    "seismic@github-revenue": false,
+    "account360@github-revenue": false,
+    "ponytail@ponytail": false,
+    "pstack@cursor-plugins": false
   },
   "extraKnownMarketplaces": {
     "github-slack-mcp": {
       "source": {
-        "repo": "github/copilot-slack-mcp",
-        "source": "github"
+        "source": "github",
+        "repo": "github/copilot-slack-mcp"
       }
     },
     "superpowers-marketplace": {
       "source": {
-        "repo": "obra/superpowers-marketplace",
-        "source": "github"
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
       }
     },
-    "work-iq": {
+    "cursor-plugins": {
       "source": {
-        "repo": "microsoft/work-iq",
-        "source": "github"
+        "source": "github",
+        "repo": "cursor/plugins"
       }
     }
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "bash": "bash '/Users/sho/.copilot/hooks/herdr-agent-state.sh'",
-        "timeoutSec": 10,
-        "type": "command"
-      }
-    ]
   },
   "logLevel": "all",
   "renderMarkdown": true,
   "screenReader": false,
   "showReasoning": false,
-  "theme": "auto"
+  "theme": "auto",
+  "sessionManagementTools": true
 }

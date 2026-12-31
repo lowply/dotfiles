@@ -136,8 +136,8 @@ if is_darwin; then
     # for dnsmasq, dsvpn etc
     addpath "${BREW_PREFIX}/sbin"
 
-    # rex
-    addpath "${HOME}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS"
+    # for rex
+    addpath "${REX_BIN_DIR}"
 
     has gsed && alias sed='gsed'
     has gawk && alias awk='gawk'
@@ -181,7 +181,7 @@ has code && alias cr='code . -r'
 has gh && alias cc='gh cs code'
 has gh && alias cs='gh cs ssh'
 
-has copilot && alias c='copilot'
+has copilot && alias c='copilot --agent coordinator'
 
 #
 # History size & format

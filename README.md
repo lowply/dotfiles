@@ -14,6 +14,18 @@ Use `./dotfiles/install.sh -f` to replace existing symlinks with links to this c
 
 On macOS, install or update Homebrew packages separately with `./dotfiles/script/brew.sh`. Homebrew must already be installed.
 
+## Bash on macOS
+
+The shell configuration requires Bash 5 or later, while macOS provides Bash 3.2. Install Homebrew Bash with `brew install bash`, then make it the login shell so non-interactive login shells also use Bash 5:
+
+```bash
+$ brew_bash="$(brew --prefix)/bin/bash"
+$ grep -qx "$brew_bash" /etc/shells || echo "$brew_bash" | sudo tee -a /etc/shells
+$ chsh -s "$brew_bash"
+```
+
+Open a new terminal after changing the login shell. On Apple silicon, Homebrew Bash is usually `/opt/homebrew/bin/bash`; on Intel, it is usually `/usr/local/bin/bash`.
+
 ## Karabiner-Elements
 
 I use [Kanary](https://kanary.to) for Eisuu/Kana switching and Karabiner-Elements only for Ctrl+HJKL arrow-key navigation.
