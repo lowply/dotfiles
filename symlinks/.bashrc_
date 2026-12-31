@@ -1,5 +1,9 @@
 # .bashrc_
 
+# Skip the dotfiles setup for non-interactive shells (e.g. `ssh host cmd`),
+# since the Homebrew Bash exec below would swallow the command.
+[[ $- == *i* ]] || return
+
 # Prefer Homebrew Bash on macOS when available.
 if [[ -x /opt/homebrew/bin/bash ]]; then
     if [[ "${BASH}" != "/opt/homebrew/bin/bash" ]]; then
