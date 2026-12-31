@@ -41,5 +41,6 @@
   "screenReader": false,
   "showReasoning": false,
   "theme": "auto",
-  "sessionManagementTools": true
+  "sessionManagementTools": true,
+  "copyOnSelect": true
 }
